@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import DirectionCard from '../components/DirectionCard.astro';
+import { directions } from '../data/directions';
+import { adultPrices, childrenPrices, passValidity } from '../data/prices';
+import { schedule } from '../data/schedule';
+import { site } from '../data/site';
+---
+<Base title="Главная" description="Центр творчества и спорта в Черногубово: танцы, театр, изостудия и йога. Актуальное расписание, цены и контакты.">
+  <section class="container hero">
+    <div>
+      <p class="eyebrow">Деревня Черногубово · Тверская область</p>
+      <h1>Черногубово — территория возможностей</h1>
+      <p class="lead">Творчество, движение и развитие для детей, подростков и взрослых.</p>
+      <div class="hero-actions">
+        <a class="button" href="/schedule/">Смотреть расписание</a>
+        <a class="button button-secondary" href="/contacts/">Связаться с Центром</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="/images/schedule-current.jpg" alt="Актуальное расписание занятий Центра творчества и спорта" />
+      <p class="hero-note">Пять направлений занятий. Расписание и цены собраны на сайте.</p>
+    </div>
+  </section>
+
+  <section class="section section-tint">
+    <div class="container">
+      <div class="section-head"><h2>Выберите направление</h2><a class="text-link" href="/sport/">Все направления →</a></div>
+      <div class="grid-3">
+        {directions.map((d, i) => <DirectionCard title={d.title} category={d.category} description={d.description} schedule={d.schedule} href={d.href} tone={i===0?'pink':i===2?'green':'purple'} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><h2>Стоимость занятий</h2><a class="text-link" href="/prices/">Все цены →</a></div>
+      <div class="grid-2">
+        <div class="price-card"><h3>Для детей</h3>{childrenPrices.map(p=><div class="price-line"><span>{p.title}</span><strong>{p.pass}</strong></div>)}<p class="fine-print">{passValidity}</p></div>
+        <div class="price-card"><h3>Для взрослых</h3>{adultPrices.map(p=><div class="price-line"><span>{p.title}</span><strong>{p.price}</strong></div>)}<p class="fine-print">{passValidity}</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tint">
+    <div class="container">
+      <div class="section-head"><h2>Ближайшие занятия по расписанию</h2><a class="text-link" href="/schedule/">Полное расписание →</a></div>
+      <div class="schedule-list">
+        {schedule.slice(0,8).map(s=><div class="schedule-row"><span class="schedule-day">{s.day}</span><span class="schedule-time">{s.time}</span><span class="schedule-title">{s.title}{s.age && <span class="schedule-age"> · {s.age}</span>}</span></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-2">
+      <div><p class="eyebrow">О Центре</p><h2>Творчество. Движение. Развитие.</h2><p>Центр объединяет творческие и спортивные занятия для детей, подростков и взрослых. На сайте собраны направления, расписание, стоимость и способы связаться с администратором.</p><a class="text-link" href="/about/">Подробнее о Центре →</a></div>
+      <div class="contact-card"><h3>Контакты</h3><p>{site.address}</p><p><a href={site.phoneHref}>{site.phone}</a></p><p>Контактное лицо: {site.contact}</p><p><a href={site.vk} target="_blank" rel="noopener noreferrer">Сообщество ВКонтакте →</a></p></div>
+    </div>
+  </section>
+</Base>

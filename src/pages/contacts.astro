@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { site } from '../data/site';
+---
+<Base title="Контакты">
+  <div class="container"><PageIntro title="Контакты" text="Свяжитесь с Центром, чтобы уточнить детали занятий." />
+    <section class="section grid-2">
+      <div class="contact-card"><h2>Как связаться</h2><p><strong>Адрес:</strong><br/>{site.address}</p><p><strong>Телефон:</strong><br/><a class="button" href={site.phoneHref}>{site.phone}</a></p><p><strong>Контактное лицо:</strong> {site.contact}</p><p><a href={site.vk} target="_blank" rel="noopener noreferrer">Сообщество ВКонтакте →</a></p></div>
+      <div class="contact-card"><h2>Перед посещением</h2><p>Уточните по телефону удобное время и возможность посещения выбранного занятия.</p><a class="button button-secondary" href="/schedule/">Посмотреть расписание</a></div>
+    </section>
+  </div>
+</Base>

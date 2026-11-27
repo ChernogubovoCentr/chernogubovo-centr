@@ -1,0 +1,11 @@
+---
+interface Props { title: string; category: string; description: string; schedule?: string; href: string; tone?: 'pink'|'green'|'purple' }
+const { title, category, description, schedule, href, tone = 'purple' } = Astro.props;
+---
+<article class="direction-card">
+  <span class={`tag tag-${tone}`}>{category}</span>
+  <h3>{title}</h3>
+  <p>{description}</p>
+  {schedule && <p class="card-schedule">{schedule}</p>}
+  <a class="text-link" href={href}>Подробнее <span aria-hidden="true">→</span></a>
+</article>

@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { schedule } from '../data/schedule';
+---
+<Base title="Расписание занятий">
+  <div class="container"><PageIntro title="Расписание занятий" text="Актуальное расписание Центра творчества и спорта." />
+    <section class="section"><div class="schedule-list">{schedule.map(s=><div class="schedule-row"><span class="schedule-day">{s.day}</span><span class="schedule-time">{s.time}</span><span class="schedule-title">{s.title}{s.age && <span class="schedule-age"> · {s.age}</span>}</span></div>)}</div>
+    <p class="notice" style="margin-top:20px">Время занятий указано по предоставленному расписанию. По вопросам посещения и наличия мест свяжитесь с Центром по телефону.</p>
+    <img class="poster" src="/images/schedule-current.jpg" alt="Изображение актуального расписания Центра" /></section>
+  </div>
+</Base>

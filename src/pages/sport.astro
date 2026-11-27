@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import DirectionCard from '../components/DirectionCard.astro';
+import { directions } from '../data/directions';
+---
+<Base title="Спортивные направления">
+  <div class="container"><PageIntro title="Движение и гармония" text="Занятия для подростков и взрослых. Актуальное расписание можно посмотреть на отдельной странице." />
+    <section class="section"><div class="grid-3">{directions.filter(d=>['dance','teen-yoga','yoga'].includes(d.id)).map(d=><DirectionCard title={d.title} category={d.category} description={d.description} schedule={d.schedule} href="/schedule/" tone="purple" />)}</div></section>
+  </div>
+</Base>

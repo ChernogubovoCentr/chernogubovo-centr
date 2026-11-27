@@ -1,0 +1,27 @@
+---
+import { navigation, site } from '../data/site';
+---
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="footer-brand" href="/">{site.name}</a>
+      <p>{site.slogan}</p>
+    </div>
+    <div>
+      <strong>Разделы сайта</strong>
+      <ul class="footer-links">
+        {navigation.slice(1).map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <strong>Контакты</strong>
+      <p>{site.address}</p>
+      <p><a href={site.phoneHref}>{site.phone}</a></p>
+      <p><a href={site.vk} target="_blank" rel="noopener noreferrer">Сообщество ВКонтакте</a></p>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© {new Date().getFullYear()} {site.name}</span>
+    <a href="/privacy/">Политика конфиденциальности</a>
+  </div>
+</footer>

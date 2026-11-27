@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { adultPrices, childrenPrices, passValidity } from '../data/prices';
+---
+<Base title="Стоимость занятий">
+  <div class="container"><PageIntro title="Стоимость занятий" text="Цены приведены по предоставленным Центром прайс-листам." />
+    <section class="section"><h2>Занятия для детей</h2><div class="grid-3">{childrenPrices.map(p=><article class="price-card"><h3>{p.title}</h3><div class="price-line"><span>Пробное занятие</span><strong>{p.trial}</strong></div><div class="price-line"><span>Разовое занятие</span><strong>{p.single}</strong></div><div class="price-line"><span>{p.detail.split(' · ')[0]}</span><strong>{p.pass}</strong></div><p class="fine-print">{p.detail.split(' · ')[1]}</p></article>)}</div>
+      <p class="fine-print">{passValidity}</p></section>
+    <section class="section section-tint"><h2>Занятия для взрослых</h2><div class="price-card">{adultPrices.map(p=><div class="price-line"><span>{p.title}{p.detail && <small class="fine-print"> · {p.detail}</small>}</span><strong>{p.price}</strong></div>)}<p class="fine-print">{passValidity}</p></div><img class="poster" src="/images/prices-adults.jpg" alt="Прайс-лист занятий для взрослых" /></section>
+    <img class="poster" src="/images/prices-children.jpg" alt="Прайс-лист детских занятий" />
+  </div>
+</Base>
