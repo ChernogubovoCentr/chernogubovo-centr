@@ -12,9 +12,10 @@ import { navigation, site } from '../data/site';
     </button>
     <nav class="main-nav" aria-label="Основная навигация">
       <ul id="main-menu" data-menu>
-        {navigation.slice(1).map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        {navigation.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        <li class="menu-phone"><a href={site.phoneHref}>Связаться: {site.phone}</a></li>
       </ul>
-      <a class="button button-small" href="/contacts/">Связаться</a>
+      <a class="button button-small" href={site.phoneHref}>Связаться</a>
     </nav>
   </div>
 </header>
