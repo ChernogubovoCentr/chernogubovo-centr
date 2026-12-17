@@ -13,7 +13,6 @@ import { navigation, site } from '../data/site';
     <nav class="main-nav" aria-label="Основная навигация">
       <ul id="main-menu" data-menu>
         {navigation.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-        <li class="menu-phone"><a href={site.phoneHref}>Связаться: {site.phone}</a></li>
       </ul>
       <a class="button button-small" href={site.phoneHref}>Связаться</a>
     </nav>
