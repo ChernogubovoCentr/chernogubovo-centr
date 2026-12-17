@@ -5,7 +5,9 @@ export const site = {
   phone: '+7 (920) 690-65-00',
   phoneHref: 'tel:+79206906500',
   contact: 'Татьяна',
-  vk: 'https://vk.ru/chernogubovo_centr'
+  vk: 'https://vk.ru/chernogubovo_centr',
+  yandexMapUrl: 'https://yandex.ru/maps/-/CXXPbBpN',
+  yandexMapEmbed: 'https://yandex.ru/map-widget/v1/-/CXXPbBpN'
 };
 
 export const navigation = [
@@ -15,7 +17,6 @@ export const navigation = [
   { href: '/creative/', label: 'Творчество' },
   { href: '/schedule/', label: 'Расписание' },
   { href: '/prices/', label: 'Цены' },
-  { href: '/teachers/', label: 'Педагоги' },
   { href: '/gallery/', label: 'Галерея' },
   { href: '/news/', label: 'Новости' },
   { href: '/contacts/', label: 'Контакты' }
