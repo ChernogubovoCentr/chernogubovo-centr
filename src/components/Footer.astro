@@ -18,10 +18,11 @@ import { navigation, site } from '../data/site';
       <p>{site.address}</p>
       <p><a href={site.phoneHref}>{site.phone}</a></p>
       <p><a href={site.vk} target="_blank" rel="noopener noreferrer">Сообщество ВКонтакте</a></p>
+      <p><a href={site.yandexMapUrl} target="_blank" rel="noopener noreferrer">Открыть на Яндекс Картах</a></p>
     </div>
   </div>
   <div class="container footer-bottom">
     <span>© {new Date().getFullYear()} {site.name}</span>
-    <a href="/privacy/">Политика конфиденциальности</a>
+    <a href={site.yandexMapUrl} target="_blank" rel="noopener noreferrer">Открыть на Яндекс Картах</a>
   </div>
 </footer>
